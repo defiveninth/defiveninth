@@ -144,19 +144,59 @@ function initScrollSpy() {
   ).matches;
   const scrollBehavior = prefersReducedMotion ? "auto" : "smooth";
 
+  const sidebarMenu = document.querySelector(".sidebar-menu");
+  let pillIndicator = null;
+  if (sidebarMenu) {
+    pillIndicator = document.createElement("span");
+    pillIndicator.className = "nav-pill-indicator";
+    pillIndicator.setAttribute("aria-hidden", "true");
+    pillIndicator.style.opacity = "0";
+    sidebarMenu.prepend(pillIndicator);
+  }
+
   let isClickScrolling = false;
   let clickTimeout = null;
+
+  function movePillIndicator(targetLink) {
+    if (!pillIndicator || !targetLink) return;
+    if (window.innerWidth > 900) {
+      pillIndicator.style.opacity = "0";
+      return;
+    }
+    pillIndicator.style.opacity = "1";
+    pillIndicator.style.width = `${targetLink.offsetWidth}px`;
+    pillIndicator.style.height = `${targetLink.offsetHeight}px`;
+    pillIndicator.style.transform = `translate3d(${targetLink.offsetLeft}px, ${targetLink.offsetTop}px, 0)`;
+  }
 
   function setActive(activeLink) {
     sidebarLinks.forEach((l) => l.classList.remove("active"));
     if (activeLink) {
-      activeLink.classList.add("active");
+      let visibleLink = activeLink;
+      if (activeLink.offsetParent === null) {
+        const parentLi = activeLink.closest(".sidebar-submenu")?.closest("li");
+        const parentLink = parentLi?.querySelector(":scope > .sidebar-link");
+        if (parentLink) visibleLink = parentLink;
+      }
+      visibleLink.classList.add("active");
+      movePillIndicator(visibleLink);
       const sidebarNav = document.querySelector(".sidebar-nav");
-      if (sidebarNav && sidebarNav.scrollHeight > sidebarNav.clientHeight) {
-        const linkRect = activeLink.getBoundingClientRect();
-        const navRect = sidebarNav.getBoundingClientRect();
-        if (linkRect.top < navRect.top || linkRect.bottom > navRect.bottom) {
-          activeLink.scrollIntoView({ block: "nearest" });
+      if (sidebarNav) {
+        if (sidebarNav.scrollWidth > sidebarNav.clientWidth) {
+          const targetLeft =
+            visibleLink.offsetLeft -
+            sidebarNav.clientWidth / 2 +
+            visibleLink.offsetWidth / 2;
+          sidebarNav.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: scrollBehavior,
+          });
+        } else if (sidebarNav.scrollHeight > sidebarNav.clientHeight) {
+          const linkRect = visibleLink.getBoundingClientRect();
+          const navRect = sidebarNav.getBoundingClientRect();
+          if (linkRect.top < navRect.top || linkRect.bottom > navRect.bottom) {
+            visibleLink.scrollIntoView({ block: "nearest" });
+          }
         }
       }
     }

@@ -27,25 +27,17 @@
   <meta name="twitter:description" content="Проекты, опыт работы, сертификаты и жизненная активность.">
   <meta name="twitter:image" content="https://abdurrauf-sakenov.vercel.app/on-cv/speaking/MUIT-hackaton-speaker.jpg">
 
-  <!-- Color scheme declaration & FOUC prevention -->
+  <!-- Color scheme declaration -->
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117">
-  <script>
-    try {
-      const storedScheme = localStorage.getItem("color-scheme");
-      if (storedScheme) {
-        document.querySelector('meta[name="color-scheme"]').content = storedScheme;
-      }
-    } catch (e) {}
-  </script>
 
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=13">
 </head>
 <body>
   <main class="markdown-container">
     <!-- Left Side Navigation -->
-    <aside class="sidebar-nav" aria-label="Page Navigation">
+    <aside id="sidebar-nav" class="sidebar-nav" aria-label="Page Navigation">
       <div class="sidebar-inner">
         <ul class="sidebar-menu">
           <li><a href="#intro" class="sidebar-link">Сәкенов Абдуррауф</a></li>
@@ -97,6 +89,12 @@
             </ul>
           </li>
         </ul>
+        <div class="sidebar-actions">
+          <a href="/CV.pdf" download="Sakenov_Abdurrauf_CV.pdf" class="btn-cv-download">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Скачать CV (PDF)
+          </a>
+        </div>
       </div>
     </aside>
 
@@ -109,6 +107,7 @@
         Telegram: <a href="https://t.me/abdurrvuf" target="_blank" rel="noopener noreferrer">@abdurrvuf</a><br>
         Instagram: <a href="https://www.instagram.com/abdurrvuf" target="_blank" rel="noopener noreferrer">@abdurrvuf</a><br>
         GitHub: <a href="https://github.com/defiveninth" target="_blank" rel="noopener noreferrer">github.com/defiveninth</a><br>
+        CV: <a href="/CV.pdf" download="Sakenov_Abdurrauf_CV.pdf">Скачать PDF</a><br>
         Языки: Казахский (родной), Русский (свободный), Английский (B1)
       </p>
 
@@ -117,9 +116,6 @@
       <h2 id="about">Обо мне</h2>
       <p>
         AI-Native Фуллстек &amp; Мобильный инженер с опытом 4+ года. Глубоко владею <strong>JavaScript</strong>, <strong>TypeScript</strong> и <strong>Swift</strong>. Имею практический опыт в EdTech, стартап-командах, цифровизации образовательных процессов вуза.
-      </p>
-      <p>
-        Мне нравится чувство, когда кому-то по душе мои продукты, когда их реально используют. Я верю, что хороший разработчик должен не просто писать код по техническому заданию, а глубоко понимать пользователей, постоянно тестировать свои решения в реальном мире и предлагать идеи для развития продукта.
       </p>
 
       <hr>
@@ -388,7 +384,7 @@
     </div>
   </dialog>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=4"></script>
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
