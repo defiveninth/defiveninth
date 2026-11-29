@@ -156,6 +156,7 @@ function initScrollSpy() {
 
   let isClickScrolling = false;
   let clickTimeout = null;
+  let lastVisibleLink = null;
 
   function movePillIndicator(targetLink) {
     if (!pillIndicator || !targetLink) return;
@@ -180,17 +181,33 @@ function initScrollSpy() {
       }
       visibleLink.classList.add("active");
       movePillIndicator(visibleLink);
+
+      const linkChanged = visibleLink !== lastVisibleLink;
+      lastVisibleLink = visibleLink;
+
       const sidebarNav = document.querySelector(".sidebar-nav");
-      if (sidebarNav) {
+      if (sidebarNav && linkChanged) {
         if (sidebarNav.scrollWidth > sidebarNav.clientWidth) {
-          const targetLeft =
-            visibleLink.offsetLeft -
-            sidebarNav.clientWidth / 2 +
-            visibleLink.offsetWidth / 2;
-          sidebarNav.scrollTo({
-            left: Math.max(0, targetLeft),
-            behavior: scrollBehavior,
-          });
+          const navRect = sidebarNav.getBoundingClientRect();
+          const linkRect = visibleLink.getBoundingClientRect();
+          const pad = 20;
+          const maxScroll = sidebarNav.scrollWidth - sidebarNav.clientWidth;
+
+          if (linkRect.left < navRect.left + pad) {
+            const targetLeft =
+              sidebarNav.scrollLeft + (linkRect.left - navRect.left) - pad;
+            sidebarNav.scrollTo({
+              left: Math.max(0, targetLeft),
+              behavior: scrollBehavior,
+            });
+          } else if (linkRect.right > navRect.right - pad) {
+            const targetLeft =
+              sidebarNav.scrollLeft + (linkRect.right - navRect.right) + pad;
+            sidebarNav.scrollTo({
+              left: Math.min(maxScroll, targetLeft),
+              behavior: scrollBehavior,
+            });
+          }
         } else if (sidebarNav.scrollHeight > sidebarNav.clientHeight) {
           const linkRect = visibleLink.getBoundingClientRect();
           const navRect = sidebarNav.getBoundingClientRect();
@@ -201,6 +218,10 @@ function initScrollSpy() {
       }
     }
   }
+
+  window.addEventListener("resize", () => {
+    if (lastVisibleLink) movePillIndicator(lastVisibleLink);
+  });
 
   function updateActiveSection() {
     if (isClickScrolling) return;
