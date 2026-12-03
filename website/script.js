@@ -157,6 +157,7 @@ function initScrollSpy() {
   let isClickScrolling = false;
   let clickTimeout = null;
   let lastVisibleLink = null;
+  let wasMobile = window.innerWidth <= 900;
 
   function movePillIndicator(targetLink) {
     if (!pillIndicator || !targetLink) return;
@@ -170,7 +171,33 @@ function initScrollSpy() {
     pillIndicator.style.transform = `translate3d(${targetLink.offsetLeft}px, ${targetLink.offsetTop}px, 0)`;
   }
 
-  function setActive(activeLink) {
+  function scrollNavItemIntoView(targetLink, behavior = scrollBehavior) {
+    const sidebarNav = document.querySelector(".sidebar-nav");
+    if (!sidebarNav || !targetLink) return;
+
+    if (sidebarNav.scrollWidth > sidebarNav.clientWidth) {
+      const navRect = sidebarNav.getBoundingClientRect();
+      const linkRect = targetLink.getBoundingClientRect();
+      const maxScroll = sidebarNav.scrollWidth - sidebarNav.clientWidth;
+      const targetLeft =
+        sidebarNav.scrollLeft +
+        (linkRect.left - navRect.left) -
+        (navRect.width - linkRect.width) / 2;
+
+      sidebarNav.scrollTo({
+        left: Math.max(0, Math.min(maxScroll, targetLeft)),
+        behavior,
+      });
+    } else if (sidebarNav.scrollHeight > sidebarNav.clientHeight) {
+      const linkRect = targetLink.getBoundingClientRect();
+      const navRect = sidebarNav.getBoundingClientRect();
+      if (linkRect.top < navRect.top || linkRect.bottom > navRect.bottom) {
+        targetLink.scrollIntoView({ block: "nearest" });
+      }
+    }
+  }
+
+  function setActive(activeLink, forceCenter = false) {
     sidebarLinks.forEach((l) => l.classList.remove("active"));
     if (activeLink) {
       let visibleLink = activeLink;
@@ -185,43 +212,22 @@ function initScrollSpy() {
       const linkChanged = visibleLink !== lastVisibleLink;
       lastVisibleLink = visibleLink;
 
-      const sidebarNav = document.querySelector(".sidebar-nav");
-      if (sidebarNav && linkChanged) {
-        if (sidebarNav.scrollWidth > sidebarNav.clientWidth) {
-          const navRect = sidebarNav.getBoundingClientRect();
-          const linkRect = visibleLink.getBoundingClientRect();
-          const pad = 20;
-          const maxScroll = sidebarNav.scrollWidth - sidebarNav.clientWidth;
-
-          if (linkRect.left < navRect.left + pad) {
-            const targetLeft =
-              sidebarNav.scrollLeft + (linkRect.left - navRect.left) - pad;
-            sidebarNav.scrollTo({
-              left: Math.max(0, targetLeft),
-              behavior: scrollBehavior,
-            });
-          } else if (linkRect.right > navRect.right - pad) {
-            const targetLeft =
-              sidebarNav.scrollLeft + (linkRect.right - navRect.right) + pad;
-            sidebarNav.scrollTo({
-              left: Math.min(maxScroll, targetLeft),
-              behavior: scrollBehavior,
-            });
-          }
-        } else if (sidebarNav.scrollHeight > sidebarNav.clientHeight) {
-          const linkRect = visibleLink.getBoundingClientRect();
-          const navRect = sidebarNav.getBoundingClientRect();
-          if (linkRect.top < navRect.top || linkRect.bottom > navRect.bottom) {
-            visibleLink.scrollIntoView({ block: "nearest" });
-          }
-        }
+      if (linkChanged || forceCenter) {
+        scrollNavItemIntoView(visibleLink);
       }
     }
   }
 
   window.addEventListener("resize", () => {
-    if (lastVisibleLink) movePillIndicator(lastVisibleLink);
-  });
+    const isMobile = window.innerWidth <= 900;
+    if (lastVisibleLink) {
+      movePillIndicator(lastVisibleLink);
+      if (isMobile && !wasMobile) {
+        scrollNavItemIntoView(lastVisibleLink, "auto");
+      }
+    }
+    wasMobile = isMobile;
+  }, { passive: true });
 
   function updateActiveSection() {
     if (isClickScrolling) return;
@@ -268,7 +274,7 @@ function initScrollSpy() {
       if (!targetEl) return;
 
       e.preventDefault();
-      setActive(link);
+      setActive(link, true);
 
       isClickScrolling = true;
       if (clickTimeout) clearTimeout(clickTimeout);
