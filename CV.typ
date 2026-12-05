@@ -124,7 +124,7 @@ AI-Native Fullstack и Mobile инженер с опытом разработк�
 #job(
   "Narxoz IDTAI",
   "Software Engineer",
-  "09.2026 — н.в.",
+  "09.2026 — 12.2026",
   "Департамент цифровых технологий и инноваций",
   (
     "Разработка и внедрение production MCP-серверов (Model Context Protocol over SSE/stdio) на Python (FastAPI) для интеграции LLM-ассистентов с корпоративным LibreChat.",
