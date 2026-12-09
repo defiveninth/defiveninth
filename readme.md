@@ -9,7 +9,7 @@ Instagram: [@abdurrvuf](https://www.instagram.com/abdurrvuf)<br>
 AI-Native Фуллстек & Мобильный инженер с опытом 4+ года. Глубоко владею **JavaScript**, **TypeScript** и **Swift**. Имею практический опыт в EdTech, стартап-командах, цифровизации образовательных процессов вуза.
 
 ## Навыки
-* **Языки:** Javascript, Typescript, Swift, HTML, CSS, Python, Java
+* **Языки:** Javascript, Typescript, Swift, HTML, CSS
 * **Frontend / Mobile:** React, React Native, Expo App, Next.js, Tailwind, Shadcn/UI, MaterialUI, Ant Design, React-hook-form, React query, i18n, Lucide-react, React-icons, React context api, Figma
 * **Backend / Базы данных:** Nest.js, Express.js, FastAPI, Fastify.js, Prisma, TypeORM, PostgreSQL, MySQL, SQLite, MongoDB, Redis, json, GraphQL, websocket, HTTP, RestAPI, NextAuth, JWT
 * **ИИ & Автоматизация:** MCP (Model Context Protocol), LibreChat, Gemini API, Google AI Studio, chatGPT, Claude Code, QWEN, Ollama, Cursor, Antigravity, GitHub Copilot, Codex, OpenCode, NoteLLM
