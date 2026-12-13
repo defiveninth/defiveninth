@@ -713,6 +713,12 @@ body {
   grid-column: 1 / -1;
 }
 
+@media (width > 768px) {
+  .images-row-portrait img {
+    aspect-ratio: 3 / 4;
+  }
+}
+
 
 /* Minimalist Dialog Modal */
 dialog:modal {

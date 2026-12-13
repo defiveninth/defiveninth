@@ -58,6 +58,8 @@ AI-Native Фуллстек & Мобильный инженер с опытом 4
 
 ### Веб сайты
 * [xVenture](./projects/xventure/readme.md) — <span style="color: green;">Screenshots</span> <span style="color: orange;">Production Link</span> <span style="color: #000000;">Next.js</span> <span style="color: #0EA5E9;">Tailwind</span> <span style="color: #336791;">PSQL</span> <span style="color: #7C3AED;">Gemini AI</span>
+* [AINar](./projects/ainar/readme.md) — <span style="color: green;">Screenshots</span> <span style="color: orange;">Production Link</span> LibreChat · Python/FastAPI · MCP
+* [SIZGE](./projects/sizge/readme.md) — <span style="color: green;">Screenshots</span> <span style="color: orange;">Production Link</span> Nuxt/Vue · Kotlin/Spring Boot · PostgreSQL
 * [orderCup](https://github.com/defiveninth/openCup/blob/main/README.md) — <span style="color: green;">Screenshots</span> <span style="color: purple;">Source Code</span> <span style="color: #000000;">Next.js</span> <span style="color: #0EA5E9;">Tailwind</span> <span style="color: #336791;">PSQL</span> <span style="color: #2563EB;">Drizzle</span>
 * [Электронная очередь Нархоз](./projects/e-queue/readme.md) — <span style="color: green;">Screenshots</span> <span style="color: orange;">Production Link</span> <span style="color: #000000;">Next.js</span> <span style="color: #0EA5E9;">Tailwind</span>
 * [Tekser Landing](./projects/tekser-landing/readme.md) — <span style="color: green;">Screenshots</span> <span style="color: orange;">Production Link</span> <span style="color: #000000;">Next.js</span> <span style="color: #0EA5E9;">Tailwind</span>
@@ -86,6 +88,7 @@ AI-Native Фуллстек & Мобильный инженер с опытом 4
 ## Сертификаты
 
 ### Halyk Events
+* **Business & Digital Transformation Meetup** (Halyk Tech Sprints LevelUp, 11.12.2026) — [Оригинал PDF](./certifications/lvlup-07-6467.pdf)
 * **SuperApps & MiniApps Meetup** — [Оригинал PDF](./certifications/01_928372069.pdf) | [Ссылка аккредитации](http://certificates.halykevents.kz/01_928372069.pdf)
 * **Cybersecurity & Antifraud Meetup** — [Оригинал PDF](./certifications/01_928372069-1.pdf) | [Ссылка аккредитации](http://certificates.halykevents.kz/01_928372069.pdf)
 * **Ecosystem Meetup** — [Оригинал PDF](./certifications/01_928372069-2.pdf) | [Ссылка аккредитации](http://certificates.halykevents.kz/01_928372069.pdf)
@@ -93,6 +96,8 @@ AI-Native Фуллстек & Мобильный инженер с опытом 4
 * **AI Meetup** — [Оригинал PDF](./certifications/07_928372069.pdf) | [Ссылка аккредитации](https://certificates.halykevents.kz/07_928372069.pdf)
 * **Business & System Analysis Meetup** — [Оригинал PDF](./certifications/01_8125011614.pdf) | [Ссылка аккредитации](http://certificates.halykevents.kz/01_8125011614.pdf)
 
+<br>
+<a href="./certifications/lvlup-07-6467.pdf"><img src="./certifications/images/lvlup-07-6467.png" alt="Сертификат Business &amp; Digital Transformation Meetup" width="32%"/></a>
 <br>
 <a href="./certifications/06_928372069.pdf"><img src="./certifications/images/06_928372069.png" width="32%"/></a> <a href="./certifications/07_928372069.pdf"><img src="./certifications/images/07_928372069.png" width="32%"/></a> <a href="./certifications/01_928372069.pdf"><img src="./certifications/images/01_928372069.png" width="32%"/></a>
 <br>
