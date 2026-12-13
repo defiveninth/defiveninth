@@ -125,11 +125,11 @@ AI-Native Fullstack и Mobile инженер с опытом разработк�
   "Narxoz IDTAI",
   "Software Engineer",
   "09.2026 — 12.2026",
-  "Департамент цифровых технологий и инноваций",
+  "Департамент цифровых технологий и инноваций · AINar",
   (
     "Разработка и внедрение production MCP-серверов (Model Context Protocol over SSE/stdio) на Python (FastAPI) для интеграции LLM-ассистентов с корпоративным LibreChat.",
     "Интеграция AI-моделей с базами данных Platonus (MySQL) и Canvas LMS для безопасного доступа к академическим профилям, расписанию и оценкам.",
-    "Создание кастомных AI чат-ботов и агентов для преподавателей: автоматизированный аудит силлабусов, проверка академических стандартов и генерация рецензий.",
+    "Разработка проверки силлабусов в AINar: аудит академических критериев, рекомендации, подготовка исправленного DOCX и публикация в Canvas после подтверждения преподавателем.",
     "Проектирование REST API, шлюза авторизации API-ключей, дашборда мониторинга, Docker-контейнеризации и деплоя на серверы вуза.",
   ),
 )
@@ -187,21 +187,23 @@ AI-Native Fullstack и Mobile инженер с опытом разработк�
   row-gutter: 3pt,
   [
     #text(weight: "bold", size: 9pt, fill: accent)[Веб-приложения:] \
-    #proj("xVenture", "https://github.com/defiveninth/cv/blob/main/projects/xventure/readme.md", "Next.js, Tailwind, PSQL, Gemini AI") \
+    #proj("SIZGE", "https://sizge.kz", "Nuxt/Vue, Kotlin/Spring Boot, PostgreSQL") \
+    #proj("AINar", "https://ainar.narxoz.kz", "LibreChat, Python/FastAPI, MCP") \
+    #proj("xVenture", "https://github.com/defiveninth/defiveninth/blob/main/projects/xventure/readme.md", "Next.js, Tailwind, PSQL, Gemini AI") \
     #proj("orderCup", "https://github.com/defiveninth/openCup/blob/main/README.md", "Next.js, Tailwind, PSQL, Drizzle") \
-    #proj("Электронная очередь Нархоз", "https://github.com/defiveninth/cv/blob/main/projects/e-queue/readme.md", "Next.js, Tailwind") \
-    #proj("Mizucare", "https://github.com/defiveninth/cv/blob/main/projects/mizu-care/readme.md", "Next.js, Tailwind, Gemini AI") \
-    #proj("SenseLab", "https://github.com/defiveninth/cv/blob/main/projects/senselab/readme.md", "Next.js, Tailwind, Gemini AI") \
-    #proj("Smart Parking", "https://github.com/defiveninth/cv/blob/main/projects/smart-parking/readme.md", "Next.js, Tailwind") \
-    #proj("Tekser Landing", "https://github.com/defiveninth/cv/blob/main/projects/tekser-landing/readme.md", "Next.js, Tailwind") \
-    #proj("Nextgen blogpost", "https://github.com/defiveninth/cv/blob/main/projects/nextgen-blogpost/readme.md", "Next.js, PSQL, Tailwind") \
+    #proj("Электронная очередь Нархоз", "https://github.com/defiveninth/defiveninth/blob/main/projects/e-queue/readme.md", "Next.js, Tailwind") \
+    #proj("Mizucare", "https://github.com/defiveninth/defiveninth/blob/main/projects/mizu-care/readme.md", "Next.js, Tailwind, Gemini AI") \
+    #proj("SenseLab", "https://github.com/defiveninth/defiveninth/blob/main/projects/senselab/readme.md", "Next.js, Tailwind, Gemini AI") \
+    #proj("Smart Parking", "https://github.com/defiveninth/defiveninth/blob/main/projects/smart-parking/readme.md", "Next.js, Tailwind") \
+    #proj("Tekser Landing", "https://github.com/defiveninth/defiveninth/blob/main/projects/tekser-landing/readme.md", "Next.js, Tailwind") \
+    #proj("Nextgen blogpost", "https://github.com/defiveninth/defiveninth/blob/main/projects/nextgen-blogpost/readme.md", "Next.js, PSQL, Tailwind") \
     #proj("TakeQuiz", "https://github.com/defiveninth/quiz-app-front/blob/master/README.md", "Next.js, Tailwind") \
     #proj("Flower City", "https://github.com/DefiveninthLabs/flower-city/blob/main/README.md", "HTML, CSS")
   ],
   [
     #text(weight: "bold", size: 9pt, fill: accent)[Мобильные приложения:] \
-    #proj("Tekser", "https://github.com/defiveninth/cv/blob/main/projects/tekser/readme.md", "React Native, Gemini AI") \
-    #proj("Wagwan", "https://github.com/defiveninth/cv/blob/main/projects/wagwan/readme.md", "React Native") \
+    #proj("Tekser", "https://github.com/defiveninth/defiveninth/blob/main/projects/tekser/readme.md", "React Native, Gemini AI") \
+    #proj("Wagwan", "https://github.com/defiveninth/defiveninth/blob/main/projects/wagwan/readme.md", "React Native") \
     #proj("Book Table", "https://github.com/defiveninth/book-table/blob/main/readme.md", "Swift") \
     #proj("Wordshot", "https://github.com/defiveninth/takeshot", "Swift, Gemini AI") \
     #v(4pt)
@@ -210,7 +212,7 @@ AI-Native Fullstack и Mobile инженер с опытом разработк�
     #proj("Book Table Server", "https://github.com/defiveninth/book-table/blob/main/rrs-server/README.md", "ExpressJS, SQLite") \
     #proj("Smart Parking Server", "https://github.com/dilfuza00/parking-app/blob/main/server/README.md", "ExpressJS, SQLite") \
     #proj("Flower City Server", "https://github.com/DefiveninthLabs/flower-city/blob/main/backend/README.md", "ExpressJS, SQLite") \
-    #proj("Smart Parking AI CV", "https://github.com/defiveninth/cv/blob/main/projects/parking-count/readme.md", "Python, YOLOv8, OpenCV")
+    #proj("Smart Parking AI CV", "https://github.com/defiveninth/defiveninth/blob/main/projects/parking-count/readme.md", "Python, YOLOv8, OpenCV")
   ],
 )
 
@@ -233,7 +235,7 @@ AI-Native Fullstack и Mobile инженер с опытом разработк�
     - #link("https://www.insidelvmh.com/certificate/c5cb729a-1f17-40c9-ae68-59290107a293")[INSIDE LVMH Certificate] (Operations & Supply-Chain, Retail & Client Experience)
     - #link("https://www.coursera.org/account/accomplishments/verify/75JFL0Z78TBZ")[Understanding Research Methods] — Coursera (Univ. of London & SOAS)
     - #link("https://www.coursera.org/account/accomplishments/verify/GC6NKZ8L9XQ9")[Research Methodologies] — Coursera (Queen Mary Univ. of London)
-    - *Halyk Events (6 сертификатов):* #link("http://certificates.halykevents.kz/01_928372069.pdf")[SuperApps & MiniApps], Cybersecurity & Antifraud, Ecosystem, #link("https://certificates.halykevents.kz/06_928372069.pdf")[BaaS Ecosystems], #link("https://certificates.halykevents.kz/07_928372069.pdf")[AI Meetup], #link("http://certificates.halykevents.kz/01_8125011614.pdf")[Business & System Analysis]
+    - *Halyk Events (7 сертификатов):* #link("https://github.com/defiveninth/defiveninth/blob/main/certifications/lvlup-07-6467.pdf")[Business & Digital Transformation] (Tech Sprints LevelUp, 11.12.2026), #link("http://certificates.halykevents.kz/01_928372069.pdf")[SuperApps & MiniApps], Cybersecurity & Antifraud, Ecosystem, #link("https://certificates.halykevents.kz/06_928372069.pdf")[BaaS Ecosystems], #link("https://certificates.halykevents.kz/07_928372069.pdf")[AI Meetup], #link("http://certificates.halykevents.kz/01_8125011614.pdf")[Business & System Analysis]
     - *Мини-хакатон от Newly AI* — сертификат участника
   ],
   [
